@@ -1,0 +1,57 @@
+.wrapper {
+  margin: 10px 15px 2px;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+
+.dayNames {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--color-bg);
+  padding-bottom: 4px;
+}
+
+.dayName {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  background: transparent;
+}
+
+
+
+
+
+
+@media (max-width: 600px) {
+  .wrapper {
+    padding: 8px 10px 14px;
+  }
+
+  .dayNames {
+    gap: 2px;
+  }
+
+  .grid {
+    gap: 2px;
+  }
+
+  .dayName {
+    font-size: 0.6rem;
+  }
+}

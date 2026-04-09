@@ -1,0 +1,194 @@
+.wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* Spiral metallic rings at top */
+.rings {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 40px;
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.ring {
+  width: 12px;
+  height: 38px;
+  background: linear-gradient(90deg, #94a3b8 0%, #f8fafc 50%, #475569 100%);
+  border-radius: 99px;
+  box-shadow: 
+    2px 4px 8px rgba(0,0,0,0.3),
+    inset 1px 1px 2px rgba(255,255,255,0.8);
+  position: relative;
+  transform: translateZ(20px);
+}
+
+.ring::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 6px;
+  background: rgba(0,0,0,0.2);
+  filter: blur(4px);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+
+/* Main hero container */
+.container {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 2px solid var(--color-bg);
+  perspective: 1200px;
+}
+
+.imgWrapper {
+  width: 100%;
+  height: 250px;
+  position: relative;
+  overflow: visible;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.img {
+  width: 110%;
+  height: 110%;
+  object-fit: cover;
+  position: absolute;
+  top: -5%;
+  left: -5%;
+  filter: saturate(1.1) brightness(0.95);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.2) 50%,
+      rgba(255, 255, 255, 0.6) 100%);
+}
+
+/* Wavy/Torn Paper Edge (Crazy/Dynamic) */
+.diagonalDecor {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: var(--color-surface);
+  /* Custom wavy/curved clip-path */
+  clip-path: polygon(0% 40%,
+      15% 35%,
+      30% 50%,
+      45% 45%,
+      60% 70%,
+      75% 65%,
+      90% 85%,
+      100% 80%,
+      100% 100%,
+      0% 100%);
+  filter: drop-shadow(0 -5px 15px rgba(0, 0, 0, 0.1));
+}
+
+/* Floating glow behind title */
+.titleGlow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 200px;
+  background: radial-gradient(circle at 70% 30%, rgba(51, 170, 255, 0.15), transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Month/Year title block */
+.titleBlock {
+  position: absolute;
+  top: 35px;
+  right: 35px;
+  text-align: right;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.year {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  letter-spacing: 0.15em;
+  margin-bottom: -6px;
+  text-transform: uppercase;
+}
+
+.monthName {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 900;
+  color: var(--color-text-primary);
+  text-shadow: 2px 2px 15px rgba(255, 255, 255, 0.9);
+  line-height: 0.85;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+
+
+/* Quote overlay bottom-left */
+.quoteOverlay {
+  position: absolute;
+  bottom: 5px;
+  left: 35px;
+  max-width: 42%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+
+.quoteContent {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  color: rgb(14, 13, 13);
+  line-height: 1.25;
+  font-weight: 500;
+  display: block;
+}
+
+
+@media (max-width: 600px) {
+  .imgWrapper {
+    height: 220px;
+  }
+
+  .rings {
+    gap: 14px;
+    padding: 0 24px;
+  }
+
+  .ring {
+    width: 14px;
+    height: 24px;
+  }
+
+  .titleBlock {
+    top: 35px;
+    right: 20px;
+  }
+}

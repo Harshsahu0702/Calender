@@ -1,0 +1,390 @@
+.outer {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 20px;
+  perspective: 2500px;
+  /* Better 3D stage */
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+  /* Keep the calendar above the background */
+}
+
+/* ────────────────────────────────────────────────────────────
+   PREMIUM AMBIENT BACKGROUND & WATERMARK
+   ──────────────────────────────────────────────────────────── */
+.ambientBackground {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  background-color: #faf5f8;
+  /* Soft base to match pinkish logic */
+  pointer-events: none;
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .ambientBackground {
+    display: block;
+  }
+}
+
+/* Glowing Aurora Blobs */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.6;
+  animation: floatAndMorph 20s infinite alternate ease-in-out;
+}
+
+.blob1 {
+  top: -10%;
+  left: -10%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, #fbcfe8, #f9a8d4);
+  animation-duration: 25s;
+}
+
+.blob2 {
+  bottom: -20%;
+  right: -10%;
+  width: 70vw;
+  height: 70vw;
+  background: radial-gradient(circle, #ddd6fe, #c4b5fd);
+  animation-duration: 22s;
+  animation-delay: -5s;
+}
+
+.blob3 {
+  top: 30%;
+  left: 30%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, #fed7aa, #ffedd5);
+  animation-duration: 28s;
+  animation-delay: -10s;
+}
+
+/* Massive Marquee Typography */
+.marqueeContainer {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100vw;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+  gap: 2vh;
+}
+
+.marqueeTrackOutline,
+.marqueeTrackSolid {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.marqueeTrackOutline {
+  animation: scrollRightToLeft 30s linear infinite;
+}
+
+.marqueeTrackSolid {
+  animation: scrollLeftToRight 30s linear infinite;
+}
+
+.massiveTextGroup {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.massiveTextOutline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(10rem, 25vw, 22rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: rgba(219, 39, 119, 0.12);
+}
+
+.massiveTextYear {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(6rem, 15vw, 14rem);
+  font-weight: 900;
+  color: rgba(219, 39, 119, 0.15);
+  letter-spacing: 0.15em;
+  line-height: 0.8;
+}
+
+@keyframes floatAndMorph {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+
+  33% {
+    transform: translate(5vw, 10vh) scale(1.1) rotate(45deg);
+  }
+
+  66% {
+    transform: translate(-10vw, 5vh) scale(0.9) rotate(-20deg);
+  }
+
+  100% {
+    transform: translate(0, -10vh) scale(1.05) rotate(10deg);
+  }
+}
+
+@keyframes scrollRightToLeft {
+  0% {
+    transform: translateX(100vw);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes scrollLeftToRight {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100vw);
+  }
+}
+
+
+/* The physical calendar card */
+.card {
+  width: 100%;
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: visible;
+  box-shadow: var(--shadow-calendar);
+  border: 1px solid var(--color-border-strong);
+  position: relative;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  transform-origin: top center;
+}
+
+/* Page-curl overlay — animated clip-path peels this away */
+.pageOverlay {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  z-index: 200;
+  pointer-events: none;
+  display: none;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  /* Subtle paper texture */
+  background-image:
+    repeating-linear-gradient(0deg,
+      transparent,
+      transparent 28px,
+      rgba(0, 0, 0, 0.025) 28px,
+      rgba(0, 0, 0, 0.025) 29px);
+}
+
+/* The curl shadow — lives on the trailing edge of the peel */
+.curlShadow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(315deg,
+      transparent 40%,
+      rgba(0, 0, 0, 0.04) 55%,
+      rgba(0, 0, 0, 0.12) 68%,
+      rgba(0, 0, 0, 0.22) 78%,
+      rgba(0, 0, 0, 0.08) 88%,
+      transparent 100%);
+  pointer-events: none;
+}
+
+
+
+.quoteBox {
+  padding: 10px 30px 15px;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 40px;
+}
+
+.quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  text-align: center;
+  line-height: 1.4;
+  opacity: 0.8;
+  max-width: 85%;
+}
+
+.quoteMark {
+  color: var(--color-accent);
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin: 0 4px;
+}
+
+/* Bottom section (notes + grid) */
+.body {
+  display: flex;
+  align-items: flex-start;
+  /* Corrected to prevent stretching */
+  background: white;
+}
+
+
+.notesCol {
+  width: 200px;
+  border-right: 1px solid var(--color-border);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.calendarCol {
+  flex: 1;
+  padding: 4px 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+
+
+/* Selection info bar */
+.selBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 16px 14px;
+  padding: 8px 14px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  gap: 8px;
+}
+
+.selInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.selDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.selArrow {
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+}
+
+.selCount {
+  margin-left: 4px;
+  padding: 2px 8px;
+  background: var(--color-accent-range);
+  border-radius: 99px;
+  color: var(--color-accent-2);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.clearBtn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.clearBtn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.clearBtn:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* Keyboard hint */
+.keyboardHint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.dot {
+  opacity: 0.4;
+}
+
+@media (max-width: 700px) {
+  .body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .calendarCol {
+    order: 1;
+  }
+
+  .notesCol {
+    order: 2;
+    display: none;
+    width: 100%;
+    border-right: none;
+    border-top: 1px solid var(--color-border);
+    padding: 16px 12px;
+  }
+
+  .notesCol.hasSelection {
+    display: flex;
+  }
+
+  .keyboardHint {
+    display: none;
+  }
+}
